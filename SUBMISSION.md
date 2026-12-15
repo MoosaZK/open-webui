@@ -5,20 +5,23 @@
 Based on Open WebUI v0.13.5 (commit 926f826ea). Only the local setup was run; the AWS design is a proposal.
 
 Docs relied on:
-- Open WebUI on AWS ECS / Fargate: <!-- TODO paste URL -->
-- Scaling Open WebUI: <!-- TODO paste URL -->
+- [AWS ECS / Fargate](https://docs.openwebui.com/deployment/aws-ecs/) (written against v0.11.3, so I checked its settings against v0.13.5 in the code)
+- [Scaling Open WebUI](https://docs.openwebui.com/getting-started/advanced-topics/scaling/)
+- [Scaling & HA (multi-replica)](https://docs.openwebui.com/troubleshooting/multi-replica/)
+- [Environment variable reference](https://docs.openwebui.com/reference/env-configuration/)
+- [S3 storage](https://docs.openwebui.com/tutorials/maintenance/s3-storage/)
 
 ### Initial deployment
 
-Pinned v0.13.5 image on ECS Fargate in private subnets behind an HTTPS ALB (port 8080, health check `/ready`), RDS PostgreSQL with pgvector (`VECTOR_DB=pgvector`), S3 for uploads (`STORAGE_PROVIDER=s3`). One parameterised template creates one stack per OpCo. Standard: image version, settings, template. Company-specific: domain, SSO app, database, bucket, secrets.
+Pinned v0.13.5 image on ECS Fargate in private subnets behind an HTTPS ALB (port 8080, health check `/health/db`), RDS PostgreSQL with pgvector (`VECTOR_DB=pgvector`), ElastiCache Redis, S3 for uploads (`STORAGE_PROVIDER=s3`). One parameterised template creates one stack per OpCo. Standard: image version, settings, template. Company-specific: domain, SSO app, database, bucket, secrets.
 
 ### Security and data
 
-Login via each OpCo's SSO (OIDC). Secrets (`WEBUI_SECRET_KEY`, `DATABASE_URL`) live in Secrets Manager. Chats and vectors sit in RDS, files in S3, nothing on local disk. Open WebUI isn't multi-tenant, so each OpCo gets its own instance, database, bucket and task role; the database accepts traffic only from its tasks.
+Login via each OpCo's SSO (OIDC). Secrets (`WEBUI_SECRET_KEY`, `DATABASE_URL`) live in Secrets Manager. Chats and vectors sit in RDS, files in S3. Open WebUI isn't multi-tenant, so each OpCo gets its own instance, database, bucket and task role; the database accepts traffic only from its tasks.
 
 ### Update and verification
 
-Test environment, then one pilot OpCo, then the rest. Checks: (1) SSO login as admin and normal user proves auth and role limits survived; (2) opening an old chat and uploading a file proves the database and S3 survived migration.
+Test environment, then one pilot OpCo, then the rest, scaled to one task for schema-changing upgrades. Checks: (1) SSO login as admin and normal user proves auth and role limits survived; (2) opening an old chat and uploading a file proves the database and S3 survived migration.
 
 ### Recovery
 
