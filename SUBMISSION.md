@@ -47,13 +47,12 @@ npm install && npm run dev        (in the repo root)
 ### Before and after
 
 **Before** (searching "shared chats" only filters the tab list):
-<img width="1901" height="993" alt="After" src="https://github.com/user-attachments/assets/79baa810-bef0-497c-897e-c099d3517547" />
-
+<img width="1902" height="1029" alt="Before" src="https://github.com/user-attachments/assets/2074b4a9-cdae-48a9-b80e-89b3f54d5702" />
 
 <!-- Add before screenshot here, e.g. ![Before](docs/before.png) -->
 
 **After** (a "Matching settings" list names the setting and its tab):
-<img width="1902" height="1029" alt="Before" src="https://github.com/user-attachments/assets/2074b4a9-cdae-48a9-b80e-89b3f54d5702" />
+<img width="1901" height="993" alt="After" src="https://github.com/user-attachments/assets/79baa810-bef0-497c-897e-c099d3517547" />
 
 <!-- Add after screenshot here, e.g. ![After](docs/after.png) -->
 
