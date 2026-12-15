@@ -47,19 +47,16 @@ npm install && npm run dev        (in the repo root)
 ### Before and after
 
 **Before** (searching "shared chats" only filters the tab list):
+<img width="1901" height="993" alt="After" src="https://github.com/user-attachments/assets/79baa810-bef0-497c-897e-c099d3517547" />
+
 
 <!-- Add before screenshot here, e.g. ![Before](docs/before.png) -->
 
 **After** (a "Matching settings" list names the setting and its tab):
+<img width="1902" height="1029" alt="Before" src="https://github.com/user-attachments/assets/2074b4a9-cdae-48a9-b80e-89b3f54d5702" />
 
 <!-- Add after screenshot here, e.g. ![After](docs/after.png) -->
 
 ### Why this change
 
 Settings has many tabs, and searching "shared chats" only showed a tab name, not the setting itself. I added a "Matching settings" list above the tabs, naming each result and its tab, e.g. "Shared Chats › Data Controls", and opening that tab on click. It only changes how results are shown and uses the same access rules, so restricted settings stay hidden. I checked it by running the app locally and searching several settings. To test whether it helps, I'd give first-time users the task "find where to manage shared chats" and compare time and success rate before and after.
-
-## Notes
-
-- Time spent: <!-- TODO -->
-- Unfinished work: <!-- TODO -->
-- Where AI was used: <!-- TODO -->
