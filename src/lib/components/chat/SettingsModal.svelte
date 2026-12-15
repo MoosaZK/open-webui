@@ -3,6 +3,7 @@
 	import {
 		buildSettingsSearchIndex,
 		searchSettingsTabs,
+		searchSettingsEntries,
 		type SettingsTab
 	} from '$lib/utils/settings-search';
 	import { browser } from '$app/environment';
@@ -352,6 +353,7 @@
 	];
 	let availableSettings: SettingsTab[] = [];
 	let filteredSettings: string[] = [];
+	let matchingSettings: ReturnType<typeof searchSettingsEntries> = [];
 	let filteredPersonalSettings: string[] = [];
 	let filteredAdminSettings: string[] = [];
 
@@ -408,6 +410,7 @@
 		config: $config
 	});
 	$: filteredSettings = searchSettingsTabs(searchIndex, search);
+	$: matchingSettings = searchSettingsEntries(searchIndex, search);
 	$: filteredPersonalSettings = filteredSettings.filter((id) => !isAdminTab(id));
 	$: filteredAdminSettings = filteredSettings.filter(isAdminTab);
 
@@ -563,6 +566,30 @@
 					: $i18n.t('No matches')
 				: ''}
 		</div>
+
+		{#if matchingSettings.length}
+			<div
+				class="shrink-0 mx-1 mb-1 flex flex-col gap-px"
+				role="group"
+				aria-label={$i18n.t('Matching settings')}
+			>
+				<span class="text-[0.625rem] text-base-600 dark:text-base-500 px-2 mt-1 mb-0.5">
+					{$i18n.t('Matching settings')}
+				</span>
+				<div class="max-h-40 overflow-y-auto scrollbar-none flex flex-col gap-px">
+					{#each matchingSettings as result (result.key)}
+						<button
+							type="button"
+							class="flex items-center gap-1 min-h-7 px-2 rounded-lg text-xs text-left text-base-700 dark:text-base-300 hover:bg-base-50 dark:hover:bg-base-0/[0.04]"
+							on:click={() => selectTab(result.tabId)}
+						>
+							<span class="truncate">{result.label}</span>
+							<span class="shrink-0 text-base-500">› {result.tabTitle}</span>
+						</button>
+					{/each}
+				</div>
+			</div>
+		{/if}
 
 		<div
 			class="tabs scrollbar-none max-h-32 md:max-h-none flex min-w-0 flex-1 min-h-0 overflow-x-auto md:overflow-x-hidden md:overflow-y-auto md:flex-col p-1 pl-0 md:pl-1 gap-px"
